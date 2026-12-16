@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/workspaces/custom-chess",
+  "configFile": null,
+  "mode": "development",
+  "pid": 1950,
+  "startTime": "linux:1797243772:24664",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}

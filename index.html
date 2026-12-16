@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Custom Chess</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="main-menu" class="main-menu" aria-label="Hoofdmenu">
+        <div class="menu-atmosphere" aria-hidden="true">
+          <div class="battlefield"></div>
+          <div class="menu-king menu-king--light">
+            ♔
+            <span class="menu-sword" aria-hidden="true"><span class="sword-grip"></span></span>
+            <span class="king-bomb" aria-hidden="true"><span id="white-bomb-time">3:00</span></span>
+          </div>
+          <div class="menu-king menu-king--dark">
+            ♚
+            <span class="menu-sword" aria-hidden="true"><span class="sword-grip"></span></span>
+            <span class="king-bomb" aria-hidden="true"><span id="black-bomb-time">3:00</span></span>
+          </div>
+          <div class="impact impact--one"></div>
+          <div class="impact impact--two"></div>
+        </div>
+
+        <div class="menu-heading">
+          <div class="menu-brand">
+            <span class="brand-mark" aria-hidden="true">♞</span>
+            <span>Custom Chess</span>
+          </div>
+          <p class="menu-kicker">DE STRIJD BEGINT</p>
+          <h1>Jouw zet.<br /><span>Jouw koninkrijk.</span></h1>
+          <p class="menu-subtitle">Elke zet brengt je dichter bij de overwinning.</p>
+        </div>
+
+        <button id="play-button" class="menu-button menu-button--play" type="button">
+          <span class="button-icon" aria-hidden="true">♟</span>
+          <span>Spelen</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <button
+          id="mode-button"
+          class="menu-button menu-button--mode"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mode-panel"
+        >
+          <span class="button-icon" aria-hidden="true">☷</span>
+          <span>Modus</span>
+          <span id="mode-summary" class="mode-tag">CLASSIC</span>
+        </button>
+        <div id="mode-panel" class="mode-panel" aria-label="Kies een spelmodus" hidden>
+          <p class="mode-panel-title">SPELMODUS</p>
+          <button id="classic-mode" class="mode-option" type="button" aria-pressed="true">
+            <span>Classic</span>
+            <span class="mode-option-detail">Zonder tijdslimiet</span>
+          </button>
+          <button id="three-dimensional-mode" class="mode-option" type="button" aria-pressed="false">
+            <span>3D</span>
+            <span class="mode-option-detail">Classic schaak op een ruimtelijk bord</span>
+          </button>
+          <button id="two-move-chess-mode" class="mode-option" type="button" aria-pressed="false">
+            <span>2 Move Chess</span>
+            <span class="mode-option-detail">Twee zetten per beurt; schaak beëindigt je beurt</span>
+          </button>
+          <button id="gun-chess-mode" class="mode-option" type="button" aria-pressed="false">
+            <span>Gun Chess</span>
+            <span class="mode-option-detail">Ruil 6 punten voorsprong voor een pistool; rechtsklik om te schieten</span>
+          </button>
+          <button id="blind-chess-mode" class="mode-option" type="button" aria-pressed="false">
+            <span>Blind Chess</span>
+            <span class="mode-option-detail">Plaats zelf je stukken; tegenstanders blijven verborgen en je mag geen rokade gebruiken</span>
+          </button>
+          <button id="blitz-mode" class="mode-option" type="button" aria-pressed="false">
+            <span>Blitz</span>
+            <span class="mode-option-detail">Kies je speeltijd</span>
+          </button>
+          <button id="three-player-mode" class="mode-option" type="button" aria-pressed="false">
+            <span>3 Player Chess</span>
+            <span class="mode-option-detail">Drie spelers rond het midden</span>
+          </button>
+          <button id="king-of-the-hill-mode" class="mode-option" type="button" aria-pressed="false">
+            <span>King of the Hill</span>
+            <span class="mode-option-detail">Drie spelers - zet je koning op het midden</span>
+          </button>
+          <div id="blitz-times" class="blitz-times" hidden>
+            <p class="mode-panel-title">TIJD PER SPELER</p>
+            <div class="time-options">
+              <button class="time-option" type="button" data-minutes="1">1 min</button>
+              <button class="time-option" type="button" data-minutes="2">2 min</button>
+              <button class="time-option" type="button" data-minutes="3">3 min</button>
+              <button class="time-option" type="button" data-minutes="5">5 min</button>
+            </div>
+          </div>
+          <div class="opponent-picker">
+            <p class="mode-panel-title">TEGENSTANDER</p>
+            <div class="opponent-options" role="group" aria-label="Kies je tegenstander">
+              <button class="opponent-option" type="button" data-ai-level="none" aria-pressed="false">
+                <strong id="local-opponent-label">2 spelers</strong>
+                <span>Geen AI</span>
+              </button>
+              <button class="opponent-option" type="button" data-ai-level="easy" aria-pressed="true">
+                <strong>Makkelijk</strong>
+                <span>Rustige zetten</span>
+              </button>
+              <button class="opponent-option" type="button" data-ai-level="medium" aria-pressed="false">
+                <strong>Medium</strong>
+                <span>Denkt vooruit</span>
+              </button>
+              <button class="opponent-option" type="button" data-ai-level="hard" aria-pressed="false">
+                <strong>Uitdagend</strong>
+                <span>Diep vooruitdenken</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <header id="game-header" class="topbar" hidden>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">♞</span>
+          <span>Chess</span>
+        </div>
+        <button id="in-game-menu-button" class="in-game-menu-button" type="button">Terug naar hoofdmenu</button>
+        <div id="game-status" class="game-status">Wit aan zet</div>
+        <div id="gun-chess-controls" class="gun-chess-controls" hidden>
+          <span id="gun-chess-hint" aria-live="polite"></span>
+          <button id="gun-trade-button" class="gun-control-button" type="button"></button>
+          <button id="gun-fire-button" class="gun-control-button" type="button" hidden>Schietmodus uit</button>
+          <button id="gun-cancel-button" class="gun-control-button" type="button" hidden>Annuleren</button>
+        </div>
+      </header>
+
+      <section id="game" class="game" aria-label="Schaakspel" hidden>
+        <aside class="player-card player-card--top">
+          <div id="opponent-avatar" class="avatar" aria-hidden="true">B</div>
+          <div class="player-info">
+            <div class="player-name-row">
+              <strong id="opponent-name">Bot</strong>
+              <span id="opponent-captures" class="captured-pieces" aria-label="Nog geen stukken gepakt"></span>
+            </div>
+            <span id="opponent-rating">800</span>
+          </div>
+          <div id="third-player-summary" class="third-player-summary" hidden>
+            <div id="third-player-avatar" class="avatar avatar--red" aria-hidden="true">B</div>
+            <div class="player-info">
+              <div class="player-name-row">
+                <strong id="third-player-name">Bot 2</strong>
+                <span id="third-player-captures" class="captured-pieces" aria-label="Nog geen stukken gepakt"></span>
+              </div>
+              <span id="third-player-rating">800</span>
+            </div>
+          </div>
+          <span id="black-clock" class="player-clock" aria-label="Tijd voor zwart" hidden>3:00</span>
+        </aside>
+
+        <aside id="blind-chess-panel" class="blind-chess-panel" hidden>
+          <p id="blind-chess-panel-title" class="blind-chess-panel-title">Opstelling</p>
+          <div id="blind-chess-reserve" class="blind-chess-reserve"></div>
+          <p id="blind-chess-panel-detail" class="blind-chess-panel-detail"></p>
+          <button id="blind-chess-action" class="blind-chess-action" type="button" disabled>Klaar</button>
+        </aside>
+
+        <div class="board-shell">
+          <div id="board" class="board" role="grid" aria-label="Schaakbord"></div>
+        </div>
+
+        <aside class="player-card">
+          <div class="avatar avatar--blue" aria-hidden="true">J</div>
+          <div class="player-info">
+            <div class="player-name-row">
+              <strong>Jij</strong>
+              <span id="human-captures" class="captured-pieces" aria-label="Nog geen stukken gepakt"></span>
+            </div>
+            <span>1200</span>
+          </div>
+          <span id="white-clock" class="player-clock" aria-label="Tijd voor wit" hidden>3:00</span>
+        </aside>
+      </section>
+
+      <section id="gun-trade-overlay" class="gun-trade-overlay" role="dialog" aria-modal="true" aria-labelledby="gun-trade-title" hidden>
+        <div class="gun-trade-card">
+          <p class="endgame-kicker">GUN CHESS</p>
+          <h2 id="gun-trade-title">Ruil je voorsprong in</h2>
+          <p id="gun-trade-message" class="endgame-message"></p>
+          <div id="gun-trade-pieces" class="gun-trade-pieces"></div>
+          <div class="gun-trade-total">Geselecteerd: <strong id="gun-trade-total">0 / 6</strong></div>
+          <div class="endgame-actions">
+            <button id="gun-trade-continue" class="endgame-button endgame-button--primary" type="button" disabled>Kies een stuk voor het pistool</button>
+            <button id="gun-trade-cancel" class="endgame-button" type="button">Annuleren</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="endgame-overlay" class="endgame-overlay" role="dialog" aria-modal="true" aria-labelledby="endgame-title" hidden>
+        <div class="endgame-card">
+          <p class="endgame-kicker">PARTIJ AFGELOPEN</p>
+          <h2 id="endgame-title">Partij afgelopen</h2>
+          <p id="endgame-message" class="endgame-message"></p>
+          <div class="endgame-actions">
+            <button id="rematch-button" class="endgame-button endgame-button--primary" type="button">Opnieuw spelen</button>
+            <button id="main-menu-button" class="endgame-button" type="button">Terug naar hoofdmenu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
